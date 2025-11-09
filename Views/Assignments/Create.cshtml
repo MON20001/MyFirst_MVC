@@ -1,0 +1,48 @@
+﻿@model FirstSA_MVC.Models.Assignment
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1 class="text-black">Add Assignment</h1>
+
+<form method="post" asp-action="Create" asp-controller="Assignments">
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Enter Title</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Enter Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    
+
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label">Enter Status</label>
+        <select asp-for="Status" class="form-select">
+            <option value="Pendin">Pending</option>
+            <option value="InProgress">InProgress</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+
+    <div class="mb-3">
+        <label asp-for="StudentId" class="form-label">Enter StudentId</label>
+        <input asp-for="StudentId" class="form-control" />
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <button type="submit" value="Create" class="btn btn-primary mt-3">Add</button>
+    <a asp-action="Index" class="btn btn-dark">Back to List</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

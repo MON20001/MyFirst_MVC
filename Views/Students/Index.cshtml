@@ -1,0 +1,36 @@
+﻿@model IEnumerable<FirstSA_MVC.Models.Student>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Student Table</h1>
+<a asp-action="Create" asp-controller="Students" class="btn btn-primary">Add Student</a>
+<table class="table table-bordered table-striped" style="color:white">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Passowrd</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Student in Model)
+        {
+            <tr>
+                <td>@Student.Id</td>
+                <td>@Student.Name</td>
+                <td>@Student.Email</td>
+                <td>@Student.Phone</td>
+                <td>@Student.Password</td>
+                <td>
+                    <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Student.Id">Edit</a>
+                    <a asp-action="Delete" class="btn btn-danger" asp-route-id="@Student.Id">Delete</a>
+                    <a asp-action="Assignments" class="btn btn-primary" asp-route-id="@Student.Id">Assignments Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,35 @@
+﻿@model Student
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1 class="text-black">Add Student</h1>
+
+<form method="post" asp-action="Create" asp-controller="Students">
+    <div>
+        <label asp-for="Name" class="form-label">Enter Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Email" class="form-label">Enter the Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Phone" class="form-label">Enter The Phone</label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Password" class="form-label">Enter Passowrd</label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <br />
+    <div>
+        <button type="submit" value="Create" class="btn btn-primary mt-3">Add</button>
+        <a asp-action="Index" class="btn btn-danger mt-3">Back to List</a>
+    </div>
+</form>

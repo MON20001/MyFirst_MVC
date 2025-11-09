@@ -1,0 +1,30 @@
+﻿@model IEnumerable<FirstSA_MVC.Models.Assignment>
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+<h1>Assignments</h1>
+
+<table class="table table-bordered table-striped" style="color:white">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>StudentId</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var assignment in Model)
+        {
+            <tr>
+                <td>@assignment.Id</td>
+                <td>@assignment.Title</td>
+                <td>@assignment.Description</td>
+                <td>@assignment.Status</td>
+                <td>@assignment.StudentId</td>
+            </tr>
+        }
+    </tbody>
+</table>
